@@ -1,0 +1,12 @@
+{
+  "chainId": 31337,
+  "cipherDesk": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "baseToken": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+  "quoteToken": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+  "deployedAt": "2026-12-24T10:22:34.199Z",
+  "txHashes": {
+    "deploy_CipherDesk": "0x400b50ead8bd1dee6b0ce8fb7f71d822db1fc91f05d322502bd9b292f52ede57",
+    "deploy_MockERC20": "0xf417472f966198f4566276efdf157d2c1c0c45e79c6cb9eeedb2972c4849bd4c",
+    "deploy_MockConfidentialToken": "0x57c5230aad412260c77e092c8b2a59812701f8036f93c225b4a4db583e04fba5"
+  }
+}

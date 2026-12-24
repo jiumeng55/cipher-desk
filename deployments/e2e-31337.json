@@ -1,0 +1,159 @@
+{
+  "project": "CipherDesk — Confidential Block RFQ & Dark Liquidity Desk",
+  "mode": "hardhatLocal",
+  "chainId": 31337,
+  "explorer": "",
+  "executedAt": "2026-12-24T10:22:35.668Z",
+  "contracts": {
+    "cipherDesk": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "baseToken": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+    "quoteToken": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0"
+  },
+  "participants": {
+    "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "taker": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "makers": [
+      "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+    ]
+  },
+  "dealId": "1",
+  "lotSize": {
+    "formatted": "5,000 mUSDT",
+    "raw": "5000000000"
+  },
+  "bidsFormatted": [
+    "1,500",
+    "2,300",
+    "1,800"
+  ],
+  "escrowHandles": [
+    "0x80b128c48c77deecf6b3db531f937b1ee469ecead6ff0000000000007a690500",
+    "0x30bd37f3b53ec592c4ea8be8e1ddfa6d40c03eac7aff0000000000007a690500",
+    "0x5d4e7e39517164d87b4fb03e02261cfab74c0f0409ff0000000000007a690500"
+  ],
+  "bestSlotHandle": "0x0e641ac9f1c1dd4091ac1808bf89b1e935430f1043ff0000000000007a690400",
+  "bestAmountHandle": "0x8b146efaa016e5597e7fde42a4994017e0c4bf54bdff0000000000007a690500",
+  "revealedWinnerSlot": 2,
+  "revealedWinnerAddress": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+  "kmsProofLength": 590,
+  "abiEncodedClearValues": "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "clearingPriceDecryptedByTakerAndWinner": "2,300",
+  "aclChecks": {
+    "note": "Local cleartext relayer bypasses KMS network ACL; ACL enforcement tested in `hardhat test` and verified live on BSC Testnet",
+    "crossMakerDecryptBlocked": false,
+    "losingMakerBlockedFromPrice": false
+  },
+  "outcomes": {
+    "takerReceivedEncrypted": "2,300",
+    "winnerReceivedBaseToken": 5000,
+    "makerFinalBalances": [
+      "1,000,000",
+      "997,700",
+      "1,000,000"
+    ]
+  },
+  "transactions": [
+    {
+      "step": "deploy_CipherDesk",
+      "hash": "0x400b50ead8bd1dee6b0ce8fb7f71d822db1fc91f05d322502bd9b292f52ede57",
+      "url": null
+    },
+    {
+      "step": "deploy_MockERC20",
+      "hash": "0xf417472f966198f4566276efdf157d2c1c0c45e79c6cb9eeedb2972c4849bd4c",
+      "url": null
+    },
+    {
+      "step": "deploy_MockConfidentialToken",
+      "hash": "0x57c5230aad412260c77e092c8b2a59812701f8036f93c225b4a4db583e04fba5",
+      "url": null
+    },
+    {
+      "step": "base_faucet_taker",
+      "hash": "0x490cbd8fbbe86bd7ede697a961eda295d43baa2bf2df8daa4167bb844266e84d",
+      "url": null
+    },
+    {
+      "step": "base_approve_desk",
+      "hash": "0x1fa3483c0626b31bec7c86b3b893ba6568b23c0660c672a6c885e2f532c8eb86",
+      "url": null
+    },
+    {
+      "step": "createDeal",
+      "hash": "0x0a919f6580f649f0900ac80329d1e1e1e88c84dd0a507f330d9dc800aff1777d",
+      "url": null
+    },
+    {
+      "step": "maker1_faucet",
+      "hash": "0xc22cc37e0b7f30c2100d7fcdc46291b3b3037fec8e013616e54be2cbcb5c96e5",
+      "url": null
+    },
+    {
+      "step": "maker1_setOperator",
+      "hash": "0x0337ddfc1ed93269c2baa7582d5814b53714609ebb60bec88f29f695ce015ba0",
+      "url": null
+    },
+    {
+      "step": "maker1_submitQuote",
+      "hash": "0xa2f4cc106557e23375d361379df9117a2c53dfff84ddfa065d305a480e44dd3a",
+      "url": null
+    },
+    {
+      "step": "maker2_faucet",
+      "hash": "0xe23c330a764ab526950100a46700fddfe0033f92ccb0889469d1d2b29eea0208",
+      "url": null
+    },
+    {
+      "step": "maker2_setOperator",
+      "hash": "0xb7fd19131a72b8739a7a358931f025090948fc3faaaf21584490e5393928ad54",
+      "url": null
+    },
+    {
+      "step": "maker2_submitQuote",
+      "hash": "0xa1e734975354c35221cce6df1b0ce7696db9d34c0f722901d66f6f0b0f2322c9",
+      "url": null
+    },
+    {
+      "step": "maker3_faucet",
+      "hash": "0xf096c8c9d18e634f09a4206189835e7f238bfd32adcb2350c33af52cc5507f39",
+      "url": null
+    },
+    {
+      "step": "maker3_setOperator",
+      "hash": "0x1d66986ce08142a1660d5cb1884a6b608786dff5127ef0c92a588871bb98bc2b",
+      "url": null
+    },
+    {
+      "step": "maker3_submitQuote",
+      "hash": "0x00017f291ff0a18975e11b139a9ca912cae56640f0c8638efba65e0a84876053",
+      "url": null
+    },
+    {
+      "step": "closeDeal",
+      "hash": "0x922b3a263cfd13283bbc312701364fb0e0f8c148e7de60c847022f47463a439c",
+      "url": null
+    },
+    {
+      "step": "resolveDeal",
+      "hash": "0x3982cae60f3dfe830bcb25cb1752329ddc18348a14912d7701314a9207a72df2",
+      "url": null
+    },
+    {
+      "step": "settle",
+      "hash": "0x17ceb546ebd5a9c576f8ad69ef75d35c6ce9f3197a3fa0d37108abf656e5eca9",
+      "url": null
+    },
+    {
+      "step": "maker1_refund",
+      "hash": "0xd5bd956b54e1935183023cd5ffb1632d6e562435a73b7fc83585df1e8760d2bd",
+      "url": null
+    },
+    {
+      "step": "maker3_refund",
+      "hash": "0x316dceaf9ffec18d5b24a0bf8f1055a9537cf40f2dad65725a38b1614538b67a",
+      "url": null
+    }
+  ]
+}
