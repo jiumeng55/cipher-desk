@@ -20,17 +20,21 @@
 ```
 Sealed-bid block RFQ on BNB Chain. Encrypted ERC-7984 quotes, homomorphic argmax on Zama FHEVM, and a clearing price visible only to Taker and Winner.
 ```
+
 (150 chars)
 
 ## 3. X Thread Draft (for account @poozoo197074074 — DO NOT POST before review)
 
 **Tweet 1/5**
+
 > Building on BNB Chain without leaking your trades: CipherDesk is a confidential block RFQ desk powered by @zama_fhe FHEVM. Makers bid in encrypted ERC-7984 tokens; losing bids stay sealed forever. #BNBChain #FHE #Privacy
 
 **Tweet 2/5**
-> Dark pools on public chains leak alpha when bids are visible. CipherDesk encrypts each quote client-side via @zama_fhe SDK, escrows actual tokens via ERC-7984, and finds the highest *actually escrowed* bid using FHE.gt + FHE.select. Zero-balance whale bids? They transfer encrypted 0.
+
+> Dark pools on public chains leak alpha when bids are visible. CipherDesk encrypts each quote client-side via @zama_fhe SDK, escrows actual tokens via ERC-7984, and finds the highest _actually escrowed_ bid using FHE.gt + FHE.select. Zero-balance whale bids? They transfer encrypted 0.
 
 **Tweet 3/5**
+
 > Not all numbers need the same privacy:
 > • Losing bids → never decrypted, ever.
 > • Clearing price → ACL only Taker + Winner (never public).
@@ -38,9 +42,11 @@ Sealed-bid block RFQ on BNB Chain. Encrypted ERC-7984 quotes, homomorphic argmax
 > Metadata honesty: lot size & maker count are public.
 
 **Tweet 4/5**
+
 > Constant O(1) encrypted comparison: ~793k HCU per quote no matter how many Makers bid. Contract tests cover ACL boundaries, phantom bids, forged KMS proofs, and replay attacks. Built for @BNBCHAIN BNB Privacy Hackathon — Zama track.
 
 **Tweet 5/5**
+
 > Repo, live testnet demo & 65s demo video below:
 > GitHub: [CODEBASE_URL]
 > Live app: [APP_URL]
@@ -52,6 +58,6 @@ Ready-to-upload generated 65s demo video (`media/CipherDesk_Demo.mp4`) is suitab
 
 - **0:00–0:25 — Problem:** Institutions trading size on-chain can't put limit/RFQ bids on public mempools without signaling their hand and leaking prices. Existing dark pools are either custodial or reveal settlement prices.
 - **0:25–1:00 — What CipherDesk does:** Show web app. Taker escrows 5,000 mUSDT public lot. Show Maker 1 (1,500), Maker 2 (2,300), Maker 3 (1,800) encrypting bids in browser via `@zama-fhe/sdk` and escrowing via ERC-7984 `setOperator`.
-- **1:00–1:40 — On-chain privacy:** Point out `CipherDesk.sol`: quotes compared via `FHE.gt(escrowed, bestAmount)` on the *actual escrowed* handle returned by `confidentialTransferFrom` (prevents phantom bids). Show `bestAmount` ACL only for Taker & Winner; only `bestSlot` marked publicly decryptable.
+- **1:00–1:40 — On-chain privacy:** Point out `CipherDesk.sol`: quotes compared via `FHE.gt(escrowed, bestAmount)` on the _actual escrowed_ handle returned by `confidentialTransferFrom` (prevents phantom bids). Show `bestAmount` ACL only for Taker & Winner; only `bestSlot` marked publicly decryptable.
 - **1:40–2:20 — Settlement & KMS reveal:** Close deal, click "KMS Reveal Slot + Resolve" (show proof returned by relayer and `FHE.checkSignatures` verification), then permissionless `settle` — Maker 2 gets base lot, Taker gets 2,300 encrypted cUSD, losing Makers click `claimRefund`. Try "Decrypt Clearing Price" from losing Maker's wallet to show ACL denial.
 - **2:20–3:00 — Tech & BSC fit:** Hardhat v3 tests, HCU ~793k O(1), works with official `cUSDCMock` or faucet Mock ERC-7984 token for effortless judging. Close with links to GitHub, live app, and docs.

@@ -23,11 +23,7 @@
     "formatted": "5,000 mUSDT",
     "raw": "5000000000"
   },
-  "bidsFormatted": [
-    "1,500",
-    "2,300",
-    "1,800"
-  ],
+  "bidsFormatted": ["1,500", "2,300", "1,800"],
   "escrowHandles": [
     "0x9a92afa5801fec2d2be3d31694b9d82b0d356694afff00000000000000610500",
     "0x6241341d3b6ac463ea30b71efbbdc36cd81c52ed95ff00000000000000610500",
@@ -48,11 +44,7 @@
   "outcomes": {
     "takerReceivedEncrypted": "2,300",
     "winnerReceivedBaseToken": 5000,
-    "makerFinalBalances": [
-      "1,000,000",
-      "997,700",
-      "1,000,000"
-    ]
+    "makerFinalBalances": ["1,000,000", "997,700", "1,000,000"]
   },
   "transactions": [
     {

@@ -34,7 +34,7 @@ void describe('CipherDesk — Confidential Block RFQ on FHEVM', async function (
       await quoteToken.write.setOperator([desk.address, until], { account: w.account });
     }
 
-    const a = (w: (typeof wallets)[number]) => w.account.address as Address;
+    const a = (w: (typeof wallets)[number]) => w.account.address;
     return {
       baseToken,
       quoteToken,
@@ -66,7 +66,7 @@ void describe('CipherDesk — Confidential Block RFQ on FHEVM', async function (
       account: makerW.account,
     });
     const hcu = await fhevm.computeTransactionHCU(txHash);
-    console.log('    [HCU] submitQuote totalHCU=' + hcu.globalHCU + ', maxDepth=' + hcu.maxHCUDepth);
+    console.log(`    [HCU] submitQuote totalHCU=${String(hcu.globalHCU)}, maxDepth=${String(hcu.maxHCUDepth)}`);
   }
 
   async function closeAndResolve(env: SetupEnv, dealId: bigint): Promise<number> {
@@ -116,7 +116,7 @@ void describe('CipherDesk — Confidential Block RFQ on FHEVM', async function (
     assert.equal(winningSlot, 2);
 
     const deal = await desk.read.getDeal([dealId]);
-    assert.equal(Number(deal[6]), 3);
+    assert.equal(deal[6], 3);
     assert.equal((deal[7] as string).toLowerCase(), actors.m2.toLowerCase());
 
     const bestHandle = await desk.read.getBestAmountHandle([dealId]);
@@ -245,7 +245,6 @@ void describe('CipherDesk — Confidential Block RFQ on FHEVM', async function (
     await testClient.mine({ blocks: 1 });
     await desk.write.closeDeal([deal3], { account: wallets.spectatorW.account });
     const d3 = await desk.read.getDeal([deal3]);
-    assert.equal(Number(d3[6]), 5);
-    void dealId;
+    assert.equal(d3[6], 5);
   });
 });

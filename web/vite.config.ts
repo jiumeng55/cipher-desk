@@ -1,21 +1,21 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  base: "./",
+  base: './',
   plugins: [react()],
   build: {
-    target: "esnext",
+    target: 'esnext',
     chunkSizeWarningLimit: 4000,
   },
   esbuild: {
-    target: "esnext",
+    target: 'esnext',
   },
   optimizeDeps: {
-    esbuildOptions: { target: "esnext" },
+    esbuildOptions: { target: 'esnext' },
   },
   server: {
-    host: "127.0.0.1",
+    host: '127.0.0.1',
     port: 5173,
   },
 });

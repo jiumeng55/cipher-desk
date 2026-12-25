@@ -22,13 +22,13 @@ CipherDesk is a **sealed-bid block-trading desk** for large OTC-style orders on 
 
 ## Why CipherDesk fits Confidential Onchain Finance
 
-| Dimension | Public DEX / OTC order book | CipherDesk (FHE) |
-| --- | --- | --- |
-| Bid amounts | Fully visible in mempool and on-chain | Encrypted `euint64` quotes; never decrypted on-chain |
-| Live best price during auction | Public (enables sniping / bid-shopping) | Encrypted handle with ACL restricted to `CipherDesk` only |
-| Winner's clearing price after close | Public forever | Only **Taker** and **Winner** can decrypt (`FHE.allow`) |
-| Losing bids | Public forever | Permanently private; escrow refunded via confidential transfer |
-| Settlement integrity | Relies on escrow agent honesty | On-chain KMS signature check (`FHE.checkSignatures`) + `nonReentrant` CEI settlement |
+| Dimension                           | Public DEX / OTC order book             | CipherDesk (FHE)                                                                     |
+| ----------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------ |
+| Bid amounts                         | Fully visible in mempool and on-chain   | Encrypted `euint64` quotes; never decrypted on-chain                                 |
+| Live best price during auction      | Public (enables sniping / bid-shopping) | Encrypted handle with ACL restricted to `CipherDesk` only                            |
+| Winner's clearing price after close | Public forever                          | Only **Taker** and **Winner** can decrypt (`FHE.allow`)                              |
+| Losing bids                         | Public forever                          | Permanently private; escrow refunded via confidential transfer                       |
+| Settlement integrity                | Relies on escrow agent honesty          | On-chain KMS signature check (`FHE.checkSignatures`) + `nonReentrant` CEI settlement |
 
 ## Privacy model at a glance
 
