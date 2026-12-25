@@ -94,6 +94,7 @@ export function getBrowserSdk(account: Address, walletClient: WalletClient): Zam
       relayers: {
         97: web({ offloadWorker: new URL("encrypt.worker.js", document.baseURI).href }),
       },
+      permitTTL: 1,
     }),
   );
   sdkCache.set(key, sdk);

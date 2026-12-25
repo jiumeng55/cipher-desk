@@ -1,0 +1,159 @@
+{
+  "project": "CipherDesk — Confidential Block RFQ & Dark Liquidity Desk",
+  "mode": "bscTestnet",
+  "chainId": 97,
+  "explorer": "https://testnet.bscscan.com",
+  "executedAt": "2026-12-25T03:17:58.401Z",
+  "contracts": {
+    "cipherDesk": "0x9b55190b3c183fe66df8c1a601502754288c7a9c",
+    "baseToken": "0x65472f0eb1231e0c0b43b5eca6a61461236b3329",
+    "quoteToken": "0x302606ccc98396841e5030e258ad13dea3bb6c0b"
+  },
+  "participants": {
+    "deployer": "0x535A91A227CB75D9C69bdb5E9E2C4E3D6Ca2a656",
+    "taker": "0x4CFa51A353744F2eC23b303A0f3b2F50Eb80cbFe",
+    "makers": [
+      "0x9bF98726309C37afa430a5503f24Bb46d55a4d23",
+      "0x31187972a5C051D772343338562A19A9d54c0d23",
+      "0xc9CE83B2DF84C899aCc07C878076698416C3d684"
+    ]
+  },
+  "dealId": "1",
+  "lotSize": {
+    "formatted": "5,000 mUSDT",
+    "raw": "5000000000"
+  },
+  "bidsFormatted": [
+    "1,500",
+    "2,300",
+    "1,800"
+  ],
+  "escrowHandles": [
+    "0x9a92afa5801fec2d2be3d31694b9d82b0d356694afff00000000000000610500",
+    "0x6241341d3b6ac463ea30b71efbbdc36cd81c52ed95ff00000000000000610500",
+    "0x53a4858b71ddd598a1206d6d5af281a904a2c1d400ff00000000000000610500"
+  ],
+  "bestSlotHandle": "0x4a027094fe9016524b8704873cf58d4eae2f113139ff00000000000000610400",
+  "bestAmountHandle": "0x18aca3d96cf7b313897e242e035a834daabb818672ff00000000000000610500",
+  "revealedWinnerSlot": 2,
+  "revealedWinnerAddress": "0x31187972a5C051D772343338562A19A9d54c0d23",
+  "kmsProofLength": 980,
+  "abiEncodedClearValues": "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "clearingPriceDecryptedByTakerAndWinner": "2,300",
+  "aclChecks": {
+    "note": "Enforced by live Zama KMS testnet relayer + on-chain ACL",
+    "crossMakerDecryptBlocked": true,
+    "losingMakerBlockedFromPrice": true
+  },
+  "outcomes": {
+    "takerReceivedEncrypted": "2,300",
+    "winnerReceivedBaseToken": 5000,
+    "makerFinalBalances": [
+      "1,000,000",
+      "997,700",
+      "1,000,000"
+    ]
+  },
+  "transactions": [
+    {
+      "step": "deploy_CipherDesk",
+      "hash": "0x3a214dedebd54c28b326a767a972bdb244358ce2871661e61ae64ceea09f11d3",
+      "url": "https://testnet.bscscan.com/tx/0x3a214dedebd54c28b326a767a972bdb244358ce2871661e61ae64ceea09f11d3"
+    },
+    {
+      "step": "deploy_MockERC20",
+      "hash": "0x3e7e53134cf93a94a24deeb7e40fe96f129a48f8eef8cd0239efa03a31064cd2",
+      "url": "https://testnet.bscscan.com/tx/0x3e7e53134cf93a94a24deeb7e40fe96f129a48f8eef8cd0239efa03a31064cd2"
+    },
+    {
+      "step": "deploy_MockConfidentialToken",
+      "hash": "0xbee2b99ca50e5320fc48ca4005c6b8c035b342d883cc59c400ec3ae6dafe20ba",
+      "url": "https://testnet.bscscan.com/tx/0xbee2b99ca50e5320fc48ca4005c6b8c035b342d883cc59c400ec3ae6dafe20ba"
+    },
+    {
+      "step": "base_faucet_taker",
+      "hash": "0x8630ca5d7ee2dd3c29941a814eb1aada7fcf9d289f83a2cf3bc4ab7ca1e942e8",
+      "url": "https://testnet.bscscan.com/tx/0x8630ca5d7ee2dd3c29941a814eb1aada7fcf9d289f83a2cf3bc4ab7ca1e942e8"
+    },
+    {
+      "step": "base_approve_desk",
+      "hash": "0x9303edb5322d8af1952b79318a55251d6243b8ae821e0a048520ab4612a67994",
+      "url": "https://testnet.bscscan.com/tx/0x9303edb5322d8af1952b79318a55251d6243b8ae821e0a048520ab4612a67994"
+    },
+    {
+      "step": "createDeal",
+      "hash": "0x2f732b658050a4430c4fb5507f66f0d2f6f119decaf85eedd1dd8e2d2d80045b",
+      "url": "https://testnet.bscscan.com/tx/0x2f732b658050a4430c4fb5507f66f0d2f6f119decaf85eedd1dd8e2d2d80045b"
+    },
+    {
+      "step": "maker1_faucet",
+      "hash": "0xb2c9b82f7852aef1ccfbb23b2e78dcdc1ab3c0f7da496d7b2271ea0e78be6d7f",
+      "url": "https://testnet.bscscan.com/tx/0xb2c9b82f7852aef1ccfbb23b2e78dcdc1ab3c0f7da496d7b2271ea0e78be6d7f"
+    },
+    {
+      "step": "maker1_setOperator",
+      "hash": "0xeac17b35bc7504eea3088fdf412bea138e4b93348e2c4d2dabcd985c050d7fef",
+      "url": "https://testnet.bscscan.com/tx/0xeac17b35bc7504eea3088fdf412bea138e4b93348e2c4d2dabcd985c050d7fef"
+    },
+    {
+      "step": "maker1_submitQuote",
+      "hash": "0xf9444371b5346465a1311886afca613c51676026d336cf7d8e67e659b5155182",
+      "url": "https://testnet.bscscan.com/tx/0xf9444371b5346465a1311886afca613c51676026d336cf7d8e67e659b5155182"
+    },
+    {
+      "step": "maker2_faucet",
+      "hash": "0xe0c8a63fde12fa1c4ec5c46908502985f6018e203c636481693f6007d861179d",
+      "url": "https://testnet.bscscan.com/tx/0xe0c8a63fde12fa1c4ec5c46908502985f6018e203c636481693f6007d861179d"
+    },
+    {
+      "step": "maker2_setOperator",
+      "hash": "0x3a5354b683463b7417bbf490a1ac34788a8b07b829142b98204d83159ff0f998",
+      "url": "https://testnet.bscscan.com/tx/0x3a5354b683463b7417bbf490a1ac34788a8b07b829142b98204d83159ff0f998"
+    },
+    {
+      "step": "maker2_submitQuote",
+      "hash": "0x1bc2ac27a7f02cb7a5ae9446513488e2e58b270ac2c8c21c8d7a12435b382f8d",
+      "url": "https://testnet.bscscan.com/tx/0x1bc2ac27a7f02cb7a5ae9446513488e2e58b270ac2c8c21c8d7a12435b382f8d"
+    },
+    {
+      "step": "maker3_faucet",
+      "hash": "0x62d9b28bb078be94708cf416a483f0e885abaa461687db43a06b789b48d69086",
+      "url": "https://testnet.bscscan.com/tx/0x62d9b28bb078be94708cf416a483f0e885abaa461687db43a06b789b48d69086"
+    },
+    {
+      "step": "maker3_setOperator",
+      "hash": "0x5d8d2ec44795dff76d539ffb385e3f23734577363814b463a4179c3192838b1e",
+      "url": "https://testnet.bscscan.com/tx/0x5d8d2ec44795dff76d539ffb385e3f23734577363814b463a4179c3192838b1e"
+    },
+    {
+      "step": "maker3_submitQuote",
+      "hash": "0xf8eca4f8c9b36ef5ee6d0f1bb4d28837614237021c6212896550a4bf98efb8ef",
+      "url": "https://testnet.bscscan.com/tx/0xf8eca4f8c9b36ef5ee6d0f1bb4d28837614237021c6212896550a4bf98efb8ef"
+    },
+    {
+      "step": "closeDeal",
+      "hash": "0x16ad04353a4f20109f6235a545df763bfb0798f5f5fbd473723c3b6e54bd05af",
+      "url": "https://testnet.bscscan.com/tx/0x16ad04353a4f20109f6235a545df763bfb0798f5f5fbd473723c3b6e54bd05af"
+    },
+    {
+      "step": "resolveDeal",
+      "hash": "0x42e8657d0467452804c06ec0db973476732e22d879369982044c1e552c5c690e",
+      "url": "https://testnet.bscscan.com/tx/0x42e8657d0467452804c06ec0db973476732e22d879369982044c1e552c5c690e"
+    },
+    {
+      "step": "settle",
+      "hash": "0xecaea6dfa283790c3c19aeadfedbf11d1ac9d75b8aa7e771a89fb8a26069ad5f",
+      "url": "https://testnet.bscscan.com/tx/0xecaea6dfa283790c3c19aeadfedbf11d1ac9d75b8aa7e771a89fb8a26069ad5f"
+    },
+    {
+      "step": "maker1_refund",
+      "hash": "0xd5f442e03dc662a5473b371051a0a57048b973128217c77da45732562ca97bfa",
+      "url": "https://testnet.bscscan.com/tx/0xd5f442e03dc662a5473b371051a0a57048b973128217c77da45732562ca97bfa"
+    },
+    {
+      "step": "maker3_refund",
+      "hash": "0xd036785999d5b73a038bbe98610bf9f50c73ebc4ea0307d847f3c907f2fcd5cf",
+      "url": "https://testnet.bscscan.com/tx/0xd036785999d5b73a038bbe98610bf9f50c73ebc4ea0307d847f3c907f2fcd5cf"
+    }
+  ]
+}

@@ -1,3 +1,14 @@
 {
-  "bscTestnet": null
+  "bscTestnet": {
+    "chainId": 97,
+    "cipherDesk": "0x9b55190b3c183fe66df8c1a601502754288c7a9c",
+    "baseToken": "0x65472f0eb1231e0c0b43b5eca6a61461236b3329",
+    "quoteToken": "0x302606ccc98396841e5030e258ad13dea3bb6c0b",
+    "deployedAt": "2026-12-25T03:13:57.901Z",
+    "txHashes": {
+      "deploy_CipherDesk": "0x3a214dedebd54c28b326a767a972bdb244358ce2871661e61ae64ceea09f11d3",
+      "deploy_MockERC20": "0x3e7e53134cf93a94a24deeb7e40fe96f129a48f8eef8cd0239efa03a31064cd2",
+      "deploy_MockConfidentialToken": "0xbee2b99ca50e5320fc48ca4005c6b8c035b342d883cc59c400ec3ae6dafe20ba"
+    }
+  }
 }

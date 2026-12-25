@@ -8,11 +8,12 @@
 - **Dates:** Dec 15, 2026 – Jan 15, 2027 (online, ~22 days remaining as of Dec 24).
 - **Prize pool:** $65,000 total; **Zama — Confidential Onchain Finance: $10,000** (top prize tier alongside NEAR/Shielded Labs/AnomaPay/Hinkal).
 - **Selected track checkbox:** `Zama — Confidential Onchain Finance` (do NOT select other tracks we aren't built for — submitting only to matching tracks is stronger).
-- **Required 4 links on HackQuest submit page:**
-  1. `Codebase URL*` — public GitHub repo (e.g. `https://github.com/jiumeng55/cipher-desk` — once pushed)
-  2. `App website URL*` — live web demo URL (after publishing the static `web/dist` build)
-  3. `URL of your X post introducing the product*` — URL of our X thread (after user posts)
-  4. `Video pitch URL*` — YouTube URL of demo video (after uploading `media/CipherDesk_Demo.mp4` or user's own recorded pitch)
+- **Required 4 links on HackQuest submit page (ALL LIVE & VERIFIED as of 2026-12-24 19:40):**
+  1. `Codebase URL*` — `https://github.com/jiumeng55/cipher-desk` (pushed via git, 40 tracked files verified)
+  2. `App website URL*` — `https://wbapp-ub9thpwlv2lwcncf2gtcan.app.workbuddy.cc/?sharecode=T5XLW6S5XL` (static web build published)
+  3. `URL of your X post introducing the product*` — `https://x.com/poozoo197074074/status/2136061366721196124` (5-tweet thread posted from @poozoo197074074)
+  4. `Video pitch URL*` — `https://assets.hackquest.io/hackathons/projects/demoVideo/6IWVABuXy5mDaMAjFEJww.mp4` (public direct link of uploaded 65s demo video; project page `https://www.hackquest.io/zh-cn/projects/CipherDesk` plays it inline)
+  - Form state: filled on HackQuest submit page (project `CipherDesk`, track `Zama — Confidential Onchain Finance` only). **Final `提交` intentionally NOT clicked** pending BSC Testnet deployment (tBNB gas = 0).
 
 ## 2. Project One-Liner (≤ 200 chars — already saved on HackQuest project)
 

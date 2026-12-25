@@ -5,6 +5,21 @@
 
 CipherDesk is a **sealed-bid block-trading desk** for large OTC-style orders on BNB Chain. A Taker escrows a public lot of a base token and collects **encrypted buy quotes** from Makers. While bidding is open, **nobody — not even the Taker or other Makers — can read individual bids or the live best price**. After the bidding window closes, Zama's KMS publicly reveals **only the winning slot index**; the Taker and the winning Maker alone can decrypt the **clearing price** and settle trustlessly on-chain, while losing Makers automatically recover their escrow.
 
+## Live BSC Testnet Deployment (Chain ID 97 — verified with live Zama KMS)
+
+- **CipherDesk:** [`0x9b55190b3c183fe66df8c1a601502754288c7a9c`](https://testnet.bscscan.com/address/0x9b55190b3c183fe66df8c1a601502754288c7a9c)
+- **Mock base token (`mUSDT`):** [`0x65472f0eb1231e0c0b43b5eca6a61461236b3329`](https://testnet.bscscan.com/address/0x65472f0eb1231e0c0b43b5eca6a61461236b3329)
+- **Mock confidential quote token (`cUSD`):** [`0x302606ccc98396841e5030e258ad13dea3bb6c0b`](https://testnet.bscscan.com/address/0x302606ccc98396841e5030e258ad13dea3bb6c0b)
+- **Live E2E trace (`dealId = 1`):** `deployments/e2e-97.json` (full `transactions` list with BscScan URLs). Highlights:
+  - Create deal: [`0x2f732b65...0045b`](https://testnet.bscscan.com/tx/0x2f732b658050a4430c4fb5507f66f0d2f6f119decaf85eedd1dd8e2d2d80045b)
+  - Close deal: [`0x16ad0435...d05af`](https://testnet.bscscan.com/tx/0x16ad04353a4f20109f6235a545df763bfb0798f5f5fbd473723c3b6e54bd05af)
+  - KMS-verified `resolveDeal` (`FHE.checkSignatures`): [`0x42e8657d...c690e`](https://testnet.bscscan.com/tx/0x42e8657d0467452804c06ec0db973476732e22d879369982044c1e552c5c690e)
+  - Permissionless `settle`: [`0xecaea6df...ad5f`](https://testnet.bscscan.com/tx/0xecaea6dfa283790c3c19aeadfedbf11d1ac9d75b8aa7e771a89fb8a26069ad5f)
+- Verified live on-chain with Zama's testnet KMS relayer (`relayer.testnet.zama.org`):
+  - Each Maker decrypted **only their own** quote (`1,500 / 2,300 / 1,800`); **cross-Maker decrypt rejected by KMS ACL** (`crossMakerDecryptBlocked: true`).
+  - KMS publicly revealed **only** winner slot `2`; `resolveDeal` verified the proof on-chain; Taker and Winner decrypted clearing price `2,300`; **losing Maker blocked from clearing price** (`losingMakerBlockedFromPrice: true`).
+  - Settlement transferred base lot to Maker 2 and `2,300` encrypted quote tokens to Taker; losing Makers claimed 100% escrow refunds.
+
 ## Why CipherDesk fits Confidential Onchain Finance
 
 | Dimension | Public DEX / OTC order book | CipherDesk (FHE) |

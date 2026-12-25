@@ -154,9 +154,21 @@ async function main() {
     deployerKey = HARDHAT_LOCAL_KEYS[0];
   }
 
-  const participantKeys: Hex[] = isBsc
-    ? [generatePrivateKey(), generatePrivateKey(), generatePrivateKey(), generatePrivateKey()]
-    : [HARDHAT_LOCAL_KEYS[1], HARDHAT_LOCAL_KEYS[2], HARDHAT_LOCAL_KEYS[3], HARDHAT_LOCAL_KEYS[4]];
+  const secretsDir = path.resolve(ROOT, "../.secrets");
+  const participantCache = path.join(secretsDir, `demo-participants-${CHAIN_ID}.json`);
+  let participantKeys: Hex[];
+  if (isBsc && process.env.REUSE_PARTICIPANTS === "1" && existsSync(participantCache)) {
+    const cached = JSON.parse(readFileSync(participantCache, "utf-8")) as {
+      taker: { privateKey: Hex };
+      makers: Array<{ privateKey: Hex }>;
+    };
+    participantKeys = [cached.taker.privateKey, ...cached.makers.map((m) => m.privateKey)];
+    console.log("Reusing cached participant keys from", participantCache);
+  } else {
+    participantKeys = isBsc
+      ? [generatePrivateKey(), generatePrivateKey(), generatePrivateKey(), generatePrivateKey()]
+      : [HARDHAT_LOCAL_KEYS[1], HARDHAT_LOCAL_KEYS[2], HARDHAT_LOCAL_KEYS[3], HARDHAT_LOCAL_KEYS[4]];
+  }
 
   const takerKey = participantKeys[0];
   const makerKeys = participantKeys.slice(1);
@@ -184,14 +196,22 @@ async function main() {
       );
     }
     for (const acct of [takerAccount, ...makerAccounts]) {
+      const curBal = await publicClient.getBalance({ address: acct.address });
+      if (curBal >= parseEther("0.0025")) {
+        console.log(`  Participant ${acct.address} already funded (${Number(curBal) / 1e18} tBNB) — skipping transfer`);
+        continue;
+      }
       const h = await deployerWallet.sendTransaction({ to: acct.address, value: parseEther("0.004") });
       await publicClient.waitForTransactionReceipt({ hash: h });
       fundTxs[acct.address] = h;
     }
-    // Taker needs slightly more gas for createDeal + closeDeal
-    const extra = await deployerWallet.sendTransaction({ to: takerAccount.address, value: parseEther("0.004") });
-    await publicClient.waitForTransactionReceipt({ hash: extra });
-    fundTxs[takerAccount.address + "_extra"] = extra;
+    // Ensure Taker has enough gas for createDeal + closeDeal
+    const takerBal = await publicClient.getBalance({ address: takerAccount.address });
+    if (takerBal < parseEther("0.004")) {
+      const extra = await deployerWallet.sendTransaction({ to: takerAccount.address, value: parseEther("0.004") });
+      await publicClient.waitForTransactionReceipt({ hash: extra });
+      fundTxs[takerAccount.address + "_extra"] = extra;
+    }
   }
 
   // Save ephemeral BSC participant keys to .secrets/ (never in repo) so demo can be resumed.
@@ -245,6 +265,8 @@ async function main() {
         publicClient: publicClient as never,
         walletClient,
         relayers: { [CHAIN_ID]: relayerTransport } as never,
+        // Zama testnet relayer caps V1 permit durationDays below the SDK default of 30 days.
+        permitTTL: 1,
       }),
     );
 
@@ -351,7 +373,7 @@ async function main() {
       "base_approve_desk",
     );
 
-    const closeTime = BigInt(Math.floor(Date.now() / 1000) + 3600);
+    const closeTime = BigInt(Math.floor(Date.now() / 1000) + Number(process.env.CLOSE_WINDOW_SEC || 3600));
     const createHash = await send(
       takerWallet,
       deskAddr,
@@ -429,6 +451,12 @@ async function main() {
     }
 
     // ---------------- 5. Close deal -> public-decrypt ONLY bestSlot via KMS ----------------
+    for (let w = 0; w < 240; w++) {
+      const blk = await publicClient.getBlock();
+      if (blk.timestamp >= closeTime) break;
+      if (w % 10 === 0) console.log(`  Waiting for closeTime ${closeTime} (now ${blk.timestamp})...`);
+      await sleep(5000);
+    }
     await send(takerWallet, deskAddr, cipherDeskArtifact.abi, "closeDeal", [dealId], "closeDeal");
     const bestSlotHandle = (await publicClient.readContract({
       address: deskAddr,
